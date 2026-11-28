@@ -1,0 +1,108 @@
+@HostAddress = http://localhost:5202
+###
+
+//GET health check
+GET {{HostAddress}}/health
+###
+
+//POST new user
+//register
+//login?useCookies=true
+POST {{HostAddress}}/login?useCookies=true
+Content-Type: application/json
+
+{
+    "email": "test3@example.com",
+    "password": "Strong-Password-123!"
+}
+###
+
+//POST logout
+POST {{HostAddress}}/logout
+Content-Type: application/json
+
+{}
+
+###
+GET {{HostAddress}}/me
+
+###
+PATCH {{HostAddress}}/me/profile
+Content-Type: application/json
+
+{
+  //"displayName": "Rejhana"
+  //"city": "Lagos",
+  "isAvailableToHelp": true
+}
+###
+GET {{HostAddress}}/notifications
+###
+POST {{HostAddress}}/notifications/2/read
+
+POST {{HostAddress}}/errands/23/
+
+###
+//------------------------------------------
+//Get /errands
+GET {{HostAddress}}/errands?isMine=true
+###
+
+//GET /errands/{id}
+GET {{HostAddress}}/errands/20
+###
+
+//POST A new errand
+POST {{HostAddress}}/errands
+Content-Type: application/json
+
+{
+    "title": "Babysitting needed urgently!",
+    "category": "Babysitting",
+    "description": "It's my wedding anniversary next week and I need a baby sitter!",
+    "location": "London",  
+    "rewardType": "Trading",
+    "tradeOffer": "A hot meal and snacks"
+}
+###
+//GET all interests
+GET {{HostAddress}}/errands/2/interests
+
+###
+//POST A new interest
+POST {{HostAddress}}/errands/5/interests
+Content-Type: application/json
+
+{}
+###
+//POST Accept an interest
+POST {{HostAddress}}/errands/2/interests/3/accept
+Content-Type: application/json
+
+{}
+
+###
+POST {{HostAddress}}/errands
+Content-Type: application/json
+
+{
+  "title": "Grocery delivery",
+  "category": "Shopping",
+  "description": "Please deliver groceries to my flat.",
+  "location": "London",
+  "rewardType": "Paid",
+  "amount": 15.00
+}
+###
+
+POST {{HostAddress}}/errands
+Content-Type: application/json
+
+{
+  "title": "Baby sitting",
+  "category": "Babysitting",
+  "description": "I need someone to babysit my 5 year old on Saturday.",
+  "location": "London",
+  "rewardType": "Trading",
+  "tradeOffer": "A homemade meal"
+}

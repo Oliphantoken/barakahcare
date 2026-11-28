@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/* Design tokens, taken from the Login, Dashboard and Review request screens */
+@theme inline {
+  --color-cream: #faf8f3;
+  --color-surface: #ffffff;
+  --color-ink: #1d3b33;
+  --color-muted: #5f726c;
+  --color-line: #e3e6df;
+
+  --color-brand: #235e50;
+  --color-brand-hover: #1b4a3f;
+  --color-sage: #e6ede6;
+  --color-sage-hover: #d9e4d9;
+  --color-peach: #f6e4da;
+
+  --color-danger: #8b1e2d;
+  --color-danger-bg: #f6e4da;
+
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+}
+
+/* Real utilities, so they can be used inside @apply */
+@utility btn {
+  @apply inline-flex w-full items-center justify-center rounded-[var(--radius-control)]
+         px-4 py-3 text-sm font-semibold transition-colors
+         disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5
+         text-[0.6875rem] font-semibold uppercase tracking-wide;
+}
+
+@utility tile {
+  @apply block rounded-[var(--radius-card)] p-5 transition-colors;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+  }
+
+  body {
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  h1, h2 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1rem; font-weight: 600; }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Layout */
+  .app-shell { @apply min-h-screen md:grid md:grid-cols-[13rem_1fr]; }
+  .app-main { @apply mx-auto w-full max-w-5xl px-5 py-6 md:px-10 md:py-8; }
+  .page-grid { @apply grid gap-8 md:grid-cols-[1fr_1.25fr] md:items-start; }
+
+  /* Sidebar */
+  .sidebar { @apply hidden md:flex flex-col gap-1 p-4; }
+  .sidebar-brand { @apply mb-6 px-3 text-lg font-semibold; }
+  .nav-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm
+           text-ink transition-colors hover:bg-sage;
+  }
+  .nav-link-active { @apply bg-sage font-medium; }
+
+  .bottom-nav {
+    @apply fixed inset-x-0 bottom-0 z-40 flex justify-around border-t
+           border-line bg-surface py-2 md:hidden;
+  }
+
+  /* Typography helpers */
+  .eyebrow { @apply text-[0.6875rem] font-medium uppercase tracking-wider text-muted; }
+  .lead { @apply text-sm text-muted; }
+  .back-link { @apply inline-flex items-center gap-2 text-sm font-medium; }
+
+  /* Cards */
+  .card { @apply rounded-[var(--radius-card)] bg-surface p-5 shadow-sm; }
+  .card-flat { @apply rounded-[var(--radius-card)] border border-line bg-surface p-4; }
+
+  /* Dashboard tiles */
+ /* .tile { @apply block rounded-[var(--radius-card)] p-5 transition-colors; } */
+  .tile-primary { @apply tile bg-brand text-white hover:bg-brand-hover; }
+  .tile-peach { @apply tile bg-peach hover:brightness-95; }
+  .tile-sage { @apply tile bg-sage hover:bg-sage-hover; }
+  .tile-title { @apply text-base font-semibold; }
+  .tile-sub { @apply mt-1 text-xs opacity-80; }
+
+  /* Category chips */
+  .chip {
+    @apply flex flex-col items-center gap-2 rounded-2xl bg-surface px-3 py-4
+           text-xs font-medium shadow-sm transition-colors hover:bg-sage;
+  }
+
+  /* Buttons */
+  .btn-primary { @apply btn bg-brand text-white hover:bg-brand-hover; }
+  .btn-secondary { @apply btn bg-sage text-ink hover:bg-sage-hover; }
+  .btn-danger { @apply btn bg-danger-bg text-danger hover:brightness-95; }
+  .btn-auto { @apply w-auto; }
+  .link-quiet { @apply text-sm text-brand underline-offset-4 hover:underline; }
+
+  /* Forms */
+  .field { @apply flex flex-col gap-1.5; }
+  .label { @apply text-xs font-medium; }
+  .input {
+    @apply w-full rounded-[var(--radius-control)] border border-line bg-surface
+           px-4 py-3 text-sm placeholder:text-muted/70
+           focus:border-brand focus:outline-none;
+  }
+  .input-error { @apply border-danger; }
+  .field-error { @apply text-xs text-danger; }
+  .checkbox-row { @apply flex items-center gap-2 text-sm; }
+
+  /* Messages */
+  .notice { @apply rounded-2xl bg-sage p-4 text-sm; }
+  .notice-title { @apply mb-1 font-semibold; }
+  .notice-error { @apply rounded-2xl bg-danger-bg p-4 text-sm text-ink; }
+  .notice-success { @apply rounded-2xl bg-sage p-4 text-sm text-brand; }
+
+  /* Badges */
+  .badge-step { @apply badge bg-sage text-brand; }
+  .badge-todo { @apply badge bg-sage text-brand; }
+  .badge-matched { @apply badge bg-peach text-ink; }
+  .badge-completed { @apply badge bg-brand text-white; }
+  .badge-pending { @apply badge bg-peach text-ink; }
+  .badge-accepted { @apply badge bg-brand text-white; }
+  .badge-declined { @apply badge bg-danger-bg text-danger; }
+
+  /* Errand summary rows */
+  .detail-list { @apply grid grid-cols-[8rem_1fr] gap-x-4 gap-y-2.5 text-sm; }
+  .detail-list dt { @apply text-muted; }
+  .detail-list dd { @apply font-medium; }
+
+  /* Interest rows for owners */
+  .interest-row {
+    @apply flex flex-wrap items-center justify-between gap-3 rounded-2xl
+           border border-line bg-surface p-4;
+  }
+
+  /* Notification popup */
+  .toast-wrap { @apply fixed inset-x-0 top-0 z-50 px-4 pt-4; }
+  .toast {
+    @apply mx-auto max-w-xl rounded-2xl border border-line bg-sage
+           p-4 shadow-lg;
+  }
+}
