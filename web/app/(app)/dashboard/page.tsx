@@ -53,13 +53,12 @@ export default function DashboardPage() {
     }, []);
 
     async function handleLogout() {
-        await fetch("${API_BASE_URL}/logout", {
+        await fetch(`${API_BASE_URL}/logout`, {
             method: "POST",
             credentials: "include",
         });
-
-        router.push("/auth");
-        router.refresh();
+        setUser(null);
+        router.push("/");
     }
 
     if (loading) {

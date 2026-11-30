@@ -26,11 +26,11 @@ export default function AuthPage() {
   const [registerLoading, setRegisterLoading] = useState(false);
 
   useEffect(() => {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("mode") === "register") {
-    setMode("register");
-  }
-}, []);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("mode") === "register") {
+      setMode("register");
+    }
+  }, []);
 
   async function handleLogin(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -61,6 +61,16 @@ export default function AuthPage() {
     } catch {
       setLoginError("Could not connect to the server. Please try again.");
     } finally {
+      setLoginEmail("");
+      setLoginPassword("");
+      setLoginError(null);
+      setRegisterCity("");
+      setRegisterName("");
+      setRegisterEmail("");
+      setRegisterPassword("");
+      setConfirmPassword("");
+      setRegisterError(null);
+      setRegisterLoading(false);
       setLoginLoading(false);
     }
   }
@@ -92,7 +102,7 @@ export default function AuthPage() {
       if (!response.ok) {
         const data = await response.json();
         setRegisterError(
-          data.message ?? "Registration failed. Please check your details and try again."
+          data.details ?? data.message ?? "Registration failed. Please check your details and try again. This app uses essential sign-in cookies. If you are using a private window or have third-party cookies blocked, please allow cookies for this site."
         );
         return;
       }
@@ -125,7 +135,7 @@ export default function AuthPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        credentials:"include",
+        credentials: "include",
         body: JSON.stringify({
           displayName: registerName,
           city: registerCity
@@ -133,10 +143,13 @@ export default function AuthPage() {
       });
 
       if (!profileResponse.ok) {
-        const data = await profileResponse.json();
-        setRegisterError(
-          data.message ?? "Failed to complete profile registration. Please update your profile details."
-        );
+        let message = "Failed to complete profile registration. This app uses essential sign-in cookies. If you are using a private window or have third-party cookies blocked, please allow cookies for this site.";
+        try {
+          const data = await profileResponse.json();
+          if (data?.message) message = data.message;
+        } catch { }
+
+        setRegisterError(message);
         return;
       }
 
@@ -144,7 +157,7 @@ export default function AuthPage() {
       router.push("/dashboard");
 
     } catch {
-      setRegisterError("Could not connect to the server. Please try again.");
+      setRegisterError("Could not connect to the server in time. Please try again. If you are using a private window or have third-party cookies blocked, please allow cookies for this site.");
     } finally {
       setRegisterLoading(false);
     }
@@ -152,7 +165,7 @@ export default function AuthPage() {
 
   }
 
-    const isLogin = mode === "login";
+  const isLogin = mode === "login";
 
   return (
     <main className="mx-auto w-full max-w-5xl px-5 py-8 md:px-10 md:py-12">
