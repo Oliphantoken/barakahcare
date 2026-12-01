@@ -6,7 +6,7 @@ const PROTECTED_ROUTES = [
   "/errands",
 ];
 
-const AUTH_ROUTES = ["/auth"];
+const AUTH_ROUTES = ["/auth?mode=login","/auth?mode=register"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
