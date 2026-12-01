@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import MyInterestDetails from "./MyInterestDetails";
 import InterestDetails from "./InterestDetails";
@@ -44,10 +44,26 @@ export default function ErrandDetails() {
     const [completeLoading, setCompleteLoading] = useState(false);
     const [completeError, setCompleteError] = useState<string | null>(null);
 
+    const router = useRouter();
     const params = useParams();   //Get id from the URL input parameters
     const id = Number(params.id);
 
     useEffect(() => {
+        async function checkUser() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/me`, {
+                    credentials: "include",
+                });
+
+                if (!response.ok) {
+                    router.replace("/auth?mode=login");
+                }
+                else return response;
+            } catch { router.replace("/auth?mode=register"); }
+        }
+
+        checkUser();
+
         if (!Number.isInteger(id) || id <= 0) {
             setError("Invalid errand ID");
             setLoading(false);

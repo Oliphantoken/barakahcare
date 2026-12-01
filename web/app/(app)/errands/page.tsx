@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import ErrandCard, { ErrandSummary } from "../../components/ErrandCard";
 import { API_BASE_URL } from "@/app/lib/api";
@@ -11,8 +12,24 @@ export default function MarketPage() {
     const [errands, setErrands] = useState<ErrandSummary[]>([]);
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
-
+    const router = useRouter();
+    
     useEffect(() => {
+        async function checkUser() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/me`, {
+                    credentials: "include",
+                });
+
+                if (!response.ok) {
+                    router.replace("/auth?mode=login");
+                }
+                else return response;
+            } catch { router.replace("/"); }
+        }
+
+        checkUser();
+        
         async function loadErrands() {
             try {
                 const response = await fetch(`${API_BASE_URL}/errands`, {

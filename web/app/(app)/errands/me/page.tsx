@@ -4,11 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import ErrandCard, { ErrandSummary } from "../../../components/ErrandCard";
 import { API_BASE_URL } from "@/app/lib/api";
+import { useRouter } from "next/navigation";
 
 export default function ErrandsPage() {
   const [errands, setErrands] = useState<ErrandSummary[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     async function loadErrands() {
@@ -18,6 +20,8 @@ export default function ErrandsPage() {
         });
 
         if (!response.ok) {
+          if(response.status == 401)
+            router.replace("/auth?mode=login")
           throw new Error("Could not load your errands.");
         }
 

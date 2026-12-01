@@ -36,14 +36,16 @@ export default function DashboardPage() {
                 });
 
                 if (!response.ok) {
-                    throw new Error("You are not logged in.");
+                    router.replace("/auth?mode=login");
                 }
                 const data: CurrentUser = await response.json();
                 setUser(data);
             } catch (err) {
+                console.log( "===================> " + err );
                 setError(
                     err instanceof Error ? err.message : "Could not load your account."
                 );
+                router.replace("/auth?mode=login");
             } finally {
                 setLoading(false);
             }

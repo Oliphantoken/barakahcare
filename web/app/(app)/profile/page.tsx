@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { API_BASE_URL } from "@/app/lib/api";
+import { useRouter } from "next/navigation";
 
 type UserProfile = {
     id: string;
@@ -22,8 +23,10 @@ export default function ProfilePage() {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<string | null>(null);
+    const router = useRouter();
 
     useEffect(() => {
+        
         async function loadProfile() {
             try {
                 const response = await fetch(`${API_BASE_URL}/me`, {
@@ -32,7 +35,7 @@ export default function ProfilePage() {
 
                 if (!response.ok) {
                     setError("Could not load your profile.");
-                    return;
+                    router.replace("/auth?mode=login")
                 }
 
                 const data = await response.json();
@@ -43,6 +46,7 @@ export default function ProfilePage() {
                 setIsAvailableToHelp(data.isAvailableToHelp === true);
             } catch {
                 setError("Could not load your profile.");
+                router.replace("/auth?mode=login");
             } finally {
                 setLoading(false);
             }
@@ -51,7 +55,7 @@ export default function ProfilePage() {
         loadProfile();
     }, []);
 
-    async function handleSave(event: React.FormEvent) {
+    async function handleSave(event: React.SubmitEvent) {
         event.preventDefault();
         setSaving(true);
         setError(null);
