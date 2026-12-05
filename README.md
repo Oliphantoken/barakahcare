@@ -13,6 +13,6 @@
 * After planning, UI/UX design and prototyping, I developed this application in less than 10 days.
 
 ### AI Usage
-* Frontend: entirely vibe coded by AI
+* Frontend: entirely vibe coded with AI
 * Backend: built with my AI mentor - I decided the code architecture, features, timeline and scope, and it helped me build a project plan, get unstuck with code and teach me best practices
 * Disagreements: we had several discussions about some technical decisions it made which I didn't agree with, or thought it had missed, such as cramming code for different entities in one file (programming principle), exposing private pages to unauthorised users (cyber security), or simply the features it automatically embedded in the frontend code I requested that I removed afterwards (project scope and design decisions)
