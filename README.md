@@ -2,9 +2,10 @@
 ## This is a Tech Sisters Hackathon 2026 project
 **Original repository:** https://github.com/Tech-Sisters/hackathon26-team3 
 
-**Live Demo:** https://barakahcare.vercel.app/  (Free webhosting is used, please give the backend some time to kickstart)
-* Backend hosting: Render.com
-* Database: PostgreSQL in Neon.tech
+**MVP Demo On Youtube:** https://youtu.be/_0CM0tJimmY 
+
+**Live Demo:** https://barakahcare.vercel.app/  
+(Note: Free webhosting is used, please give the backend some time to kickstart)
 
 ### Context
 * A month long online hackathon, and with an online team of 5 members across 3 countries.
